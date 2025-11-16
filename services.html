@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - PureVitals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        header {
+            background: white;
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #00a0a0;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00a0a0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00a0a0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: #00a0a0;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 160, 160, 0.2);
+        }
+
+        .nav-cta:hover {
+            background: #008080;
+            box-shadow: 0 6px 16px rgba(0, 160, 160, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #2c3e50;
+            margin: 5px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+       
+        .cta-button {
+            background: #00a0a0;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 160, 160, 0.2);
+        }
+
+        .cta-button:hover {
+            background: #008080;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 160, 160, 0.3);
+        }
+
+        .services-hero {
+            background: linear-gradient(135deg, #f0fafb 0%, #e6f7f7 100%);
+            padding: 6rem 5% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,160,160,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .services-hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .services-hero h1 {
+            font-size: 3rem;
+            color: #1a3a3a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .services-hero p {
+            font-size: 1.25rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+       
+        .main-services {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .main-services-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .main-services-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .main-services-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e8ecef;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: #00a0a0;
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #e6f7f7 0%, #d4eff0 100%);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            color: #555;
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00a0a0;
+            font-weight: bold;
+        }
+
+        .service-card .cta-button {
+            width: 100%;
+            text-align: center;
+        }
+
+   
+        .telehealth-section {
+            padding: 5rem 5%;
+            background: #f8fafb;
+        }
+
+        .telehealth-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .telehealth-content h2 {
+            font-size: 2.5rem;
+            color: #1a3a3a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .telehealth-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .telehealth-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            height: 400px;
+            background: linear-gradient(135deg, #e6f7f7 0%, #d4eff0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+       
+        .process-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .process-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .process-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #00a0a0;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 160, 160, 0.2);
+        }
+
+        .process-step h3 {
+            font-size: 1.2rem;
+            color: #1a3a3a;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .process-step p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+     
+        .pricing-section {
+            padding: 5rem 5%;
+            background: #f8fafb;
+        }
+
+        .pricing-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .pricing-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .pricing-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: #00a0a0;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #00a0a0;
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #00a0a0;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .pricing-name {
+            font-size: 1.5rem;
+            color: #1a3a3a;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            margin-top: 1rem;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            color: #00a0a0;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .pricing-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            color: #555;
+            padding: 0.8rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #e8ecef;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00a0a0;
+            font-weight: bold;
+        }
+
+        .pricing-card .cta-button {
+            width: 100%;
+            text-align: center;
+        }
+
+        
+        .benefits-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .benefits-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .benefits-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .benefit-card {
+            background: #f8fafb;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #00a0a0;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.2rem;
+            color: #1a3a3a;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .benefit-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+       
+        .faq-section {
+            padding: 5rem 5%;
+            background: #f8fafb;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            color: #1a3a3a;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #00a0a0;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-top: 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+     
+        .services-cta-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #f0fafb 0%, #e6f7f7 100%);
+            text-align: center;
+        }
+
+        .services-cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .services-cta-content h2 {
+            font-size: 2.5rem;
+            color: #1a3a3a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .services-cta-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+      
+        footer {
+            background: #1a3a3a;
+            color: #e0e0e0;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: #00a0a0;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .footer-section a:hover {
+            color: #00a0a0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+      
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 2rem 5%;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .services-hero h1 {
+                font-size: 2rem;
+            }
+
+            .services-hero p {
+                font-size: 1rem;
+            }
+
+            .telehealth-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .telehealth-image {
+                height: 300px;
+            }
+
+            .telehealth-content h2,
+            .main-services-title,
+            .process-title,
+            .pricing-title,
+            .benefits-title,
+            .faq-title,
+            .services-cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .services-grid,
+            .pricing-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+         <nav>
+            <a href="index.html" class="logo">PUREVITALS</a>
+            <ul class="nav-links">
+          
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                
+                <li><a href="index.html" class="nav-cta">homw</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+   
+    <section class="services-hero">
+        <div class="services-hero-content">
+            <h1>Our Services</h1>
+            <p>Comprehensive healthcare solutions designed to fit your lifestyle and health needs.</p>
+        </div>
+    </section>
+
+    <section class="main-services">
+        <div class="main-services-container">
+            <h2 class="main-services-title">What We Offer</h2>
+            <p class="main-services-subtitle">From at-home testing to telehealth consultations, we provide the complete healthcare solutions you need.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>At-Home Testing</h3>
+                    <p>Order tests online and collect samples in the comfort of your own home. No appointments, no waiting rooms.</p>
+                    <ul class="service-features">
+                        <li>50+ health tests available</li>
+                        <li>Easy sample collection</li>
+                        <li>Fast results delivery</li>
+                        <li>Doctor-reviewed reports</li>
+                    </ul>
+                    <a href="tests.html" class="cta-button">Explore Tests</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👨‍⚕️</div>
+                    <h3>Telehealth Consultations</h3>
+                    <p>Connect with licensed healthcare professionals for personalized consultations and medical advice.</p>
+                    <ul class="service-features">
+                        <li>Video consultations</li>
+                        <li>Licensed physicians</li>
+                        <li>Prescription services</li>
+                        <li>Follow-up care</li>
+                    </ul>
+                    <a href="contact.html" class="cta-button">Schedule Visit</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Results & Analysis</h3>
+                    <p>Get detailed, easy-to-understand reports with personalized insights and actionable recommendations.</p>
+                    <ul class="service-features">
+                        <li>Detailed biomarker analysis</li>
+                        <li>Personalized insights</li>
+                        <li>Lifestyle recommendations</li>
+                        <li>Doctor guidance</li>
+                    </ul>
+                    <a href="tests.html" class="cta-button">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💊</div>
+                    <h3>Prescription Services</h3>
+                    <p>Receive prescriptions from licensed physicians and have medications delivered to your door.</p>
+                    <ul class="service-features">
+                        <li>Licensed prescriptions</li>
+                        <li>Home delivery</li>
+                        <li>Medication tracking</li>
+                        <li>Insurance support</li>
+                    </ul>
+                    <a href="contact.html" class="cta-button">Get Started</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Health Dashboard</h3>
+                    <p>Access your health data anytime, anywhere with our secure mobile app and web portal.</p>
+                    <ul class="service-features">
+                        <li>Secure portal access</li>
+                        <li>Mobile app available</li>
+                        <li>Test history tracking</li>
+                        <li>Document storage</li>
+                    </ul>
+                    <a href="contact.html" class="cta-button">Download App</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3>Privacy & Security</h3>
+                    <p>Your health data is protected with HIPAA-compliant security and encryption standards.</p>
+                    <ul class="service-features">
+                        <li>HIPAA compliant</li>
+                        <li>256-bit encryption</li>
+                        <li>Data privacy protected</li>
+                        <li>Secure transactions</li>
+                    </ul>
+                    <a href="support.html" class="cta-button">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="telehealth-section">
+        <div class="telehealth-container">
+            <div class="telehealth-content">
+                <h2>Comprehensive Telehealth Services</h2>
+                <p>Our network of licensed healthcare professionals is ready to help you achieve your health goals through convenient virtual consultations.</p>
+                <p>Whether you need medical advice, prescription refills, or follow-up care, our telehealth services bring quality healthcare right to your home.</p>
+                <ul class="service-features" style="margin-top: 2rem;">
+                    <li>Same-day appointments available</li>
+                    <li>Board-certified physicians</li>
+                    <li>Confidential consultations</li>
+                    <li>Prescription medications available</li>
+                    <li>Integration with test results</li>
+                </ul>
+                <a href="contact.html" class="cta-button" style="margin-top: 2rem;">Schedule Telehealth Visit</a>
+            </div>
+            <div class="telehealth-image">
+                💻
+            </div>
+        </div>
+    </section>
+
+ 
+    <section class="process-section">
+        <div class="process-container">
+            <h2 class="process-title">How It Works</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Order Online</h3>
+                    <p>Choose your test or service and place an order through our website or app.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Collect Sample</h3>
+                    <p>Receive your kit and collect your sample at home using our simple instructions.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Ship Back</h3>
+                    <p>Use the prepaid shipping label to send your sample to our certified lab.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Get Results</h3>
+                    <p>Receive your detailed results with doctor-reviewed insights within days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="pricing-section">
+        <div class="pricing-container">
+            <h2 class="pricing-title">Flexible Pricing Options</h2>
+            <p class="pricing-subtitle">Choose the plan that works best for your health needs and budget.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Individual Tests</div>
+                    <div class="pricing-price">$99<span>/test</span></div>
+                    <p class="pricing-description">Start with a single specific health test</p>
+                    <ul class="pricing-features">
+                        <li>Single biomarker test</li>
+                        <li>Lab processing</li>
+                        <li>Online results</li>
+                        <li>Doctor review</li>
+                        <li>Basic report</li>
+                    </ul>
+                    <a href="contact.html" class="cta-button">Order Now</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-name">PureVitals 360</div>
+                    <div class="pricing-price">$299<span>/year</span></div>
+                    <p class="pricing-description">Comprehensive health assessment with 83 biomarkers</p>
+                    <ul class="pricing-features">
+                        <li>83 biomarkers</li>
+                        <li>Annual renewal</li>
+                        <li>Detailed analysis</li>
+                        <li>Doctor guidance</li>
+                        <li>Personalized insights</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <a href="contact.html" class="cta-button">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-name">Premium Plus</div>
+                    <div class="pricing-price">$499<span>/year</span></div>
+                    <p class="pricing-description">Everything in 360 plus telehealth consultations</p>
+                    <ul class="pricing-features">
+                        <li>All 360 benefits</li>
+                        <li>4 telehealth visits</li>
+                        <li>Prescription services</li>
+                        <li>Monthly wellness calls</li>
+                        <li>VIP support</li>
+                    </ul>
+                    <a href="contact.html" class="cta-button">Get Premium</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="benefits-section">
+        <div class="benefits-container">
+            <h2 class="benefits-title">Why Choose PureVitals?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏰</div>
+                    <h3>Convenient</h3>
+                    <p>Skip the waiting room. Order tests online and collect samples at home on your schedule.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Affordable</h3>
+                    <p>High-quality health testing at a fraction of traditional lab costs. No insurance required.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">✅</div>
+                    <h3>Accurate</h3>
+                    <p>Tests performed by CLIA-certified labs with results reviewed by licensed physicians.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📚</div>
+                    <h3>Informative</h3>
+                    <p>Detailed reports with actionable insights to help you make informed health decisions.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌐</div>
+                    <h3>Accessible</h3>
+                    <p>Available nationwide with services accessible through our web portal and mobile app.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Supportive</h3>
+                    <p>Dedicated customer support team ready to help you every step of your health journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="faq-section">
+        <div class="faq-container">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What tests are available through PureVitals?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    We offer over 50 different health tests including comprehensive panels like PureVitals 360, and individual tests for specific biomarkers. Tests cover areas like hormones, nutrition, inflammation, cardiovascular health, and immune function.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How long does it take to get results?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Most results are available within 3-5 business days after your sample is received at our lab. Some tests may take slightly longer. You'll receive an email notification when your results are ready to view online.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do I need insurance to use PureVitals services?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    No, insurance is not required. However, if you have insurance, you may be able to use your FSA or HSA to pay for tests. Some insurance plans may provide partial coverage for certain services.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Is my health information private and secure?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, we are fully HIPAA-compliant and use 256-bit encryption to protect your data. Your health information is never shared without your consent and is stored securely in our encrypted database.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I share my results with my doctor?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! You can easily download and share your results with your personal healthcare provider. Many doctors appreciate having these comprehensive health insights for their records.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do telehealth consultations work?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Schedule a video consultation through our platform with a licensed physician. The doctor will review your health history, symptoms, and test results. Prescriptions can be issued and sent to your pharmacy if needed.
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="services-cta-section">
+        <div class="services-cta-content">
+            <h2>Ready to Take Control of Your Health?</h2>
+            <p>Start with any of our services today and take the first step towards better health outcomes.</p>
+            <a href="contact.html" class="cta-button">Get Started Now</a>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="tests.html">All Tests</a></li>
+                    <li><a href="tests.html">PureVitals 360</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Telehealth</a></li>
+                    <li><a href="services.html">Online Care</a></li>
+                    <li><a href="#">Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="../about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="support.html">Help Center</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="support.html">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 PureVitals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+              
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

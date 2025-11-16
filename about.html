@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - PureVitals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        header {
+            background: white;
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #00a0a0;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00a0a0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00a0a0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: #00a0a0;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 160, 160, 0.2);
+        }
+
+        .nav-cta:hover {
+            background: #008080;
+            box-shadow: 0 6px 16px rgba(0, 160, 160, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #2c3e50;
+            margin: 5px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+ 
+        .about-hero {
+            background: linear-gradient(135deg, #f0fafb 0%, #e6f7f7 100%);
+            padding: 6rem 5% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,160,160,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .about-hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            color: #1a3a3a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .about-hero p {
+            font-size: 1.25rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+   
+        .cta-button {
+            background: #00a0a0;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 160, 160, 0.2);
+        }
+
+        .cta-button:hover {
+            background: #008080;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 160, 160, 0.3);
+        }
+
+  
+        .mission-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .mission-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .mission-content h2 {
+            font-size: 2.5rem;
+            color: #1a3a3a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .mission-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .mission-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            height: 400px;
+            background: linear-gradient(135deg, #e6f7f7 0%, #d4eff0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+
+        .values-section {
+            padding: 5rem 5%;
+            background: #f8fafb;
+        }
+
+        .values-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .values-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e8ecef;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: #00a0a0;
+        }
+
+        .value-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #e6f7f7 0%, #d4eff0 100%);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .value-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+
+        .stats-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #f0fafb 0%, #e6f7f7 100%);
+        }
+
+        .stats-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #00a0a0;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #1a3a3a;
+            font-weight: 600;
+        }
+
+
+        .team-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .team-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .team-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .team-member {
+            background: #f8fafb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .team-member-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #e6f7f7 0%, #d4eff0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .team-member-info {
+            padding: 2rem;
+        }
+
+        .team-member h3 {
+            font-size: 1.3rem;
+            color: #1a3a3a;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .team-member .position {
+            color: #00a0a0;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .team-member p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+     
+        .timeline-section {
+            padding: 5rem 5%;
+            background: #f8fafb;
+        }
+
+        .timeline-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: #00a0a0;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: auto;
+            width: 45%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            width: 45%;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: #00a0a0;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px #e6f7f7;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .timeline-content h3 {
+            color: #1a3a3a;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+       
+        .about-cta {
+            padding: 5rem 5%;
+            background: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            color: #1a3a3a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+     
+        footer {
+            background: #1a3a3a;
+            color: #e0e0e0;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: #00a0a0;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .footer-section a:hover {
+            color: #00a0a0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+    
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 2rem 5%;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-hero p {
+                font-size: 1rem;
+            }
+
+            .mission-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .mission-image {
+                height: 300px;
+            }
+
+            .mission-content h2,
+            .values-title,
+            .team-title,
+            .timeline-title,
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+                text-align: left;
+                margin-left: 2rem;
+            }
+
+            .timeline-dot {
+                left: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+                    .mission-image {
+                        padding-top: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            height: 400px;
+            background: linear-gradient(135deg, #e6f7f7 0%, #d4eff0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+   
+        }
+            
+        
+    </style>
+</head>
+<body>
+   
+    <header>
+      <nav>
+            <a href="index.html" class="logo">PUREVITALS</a>
+            <ul class="nav-links">
+          
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                
+                <li><a href="index.html" class="nav-cta">home</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1>About PureVitals</h1>
+            <p>Empowering millions to take control of their health through accessible, at-home testing.</p>
+        </div>
+    </section>
+
+
+    <section class="mission-section">
+        <div class="mission-container">
+            <div class="mission-content">
+                <h2>Our Mission</h2>
+                <p>At PureVitals, we believe that everyone deserves access to quality health information. We're committed to making comprehensive health testing affordable, convenient, and empowering.</p>
+                <p>Our innovative at-home testing solutions eliminate barriers to healthcare access, allowing you to take control of your health journey from the comfort of your home.</p>
+                <a href="pages/contact.html" class="cta-button">Get Started Today</a>
+            </div>
+            <div >
+                <img class="mission-image" src="running-mannetwork-connection-turned-into-260nw-554138878.webp" alt="">
+            </div>
+        </div>
+    </section>
+
+
+    <section class="values-section">
+        <div class="values-container">
+            <h2 class="values-title">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Accessibility</h3>
+                    <p>Making health testing available to everyone, everywhere, regardless of background or location.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">✨</div>
+                    <h3>Accuracy</h3>
+                    <p>Providing reliable, scientifically-backed results you can trust to make informed health decisions.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Care</h3>
+                    <p>Putting our customers first with compassionate support and personalized health guidance.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🔒</div>
+                    <h3>Privacy</h3>
+                    <p>Protecting your health data with industry-leading security and privacy standards.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🚀</div>
+                    <h3>Innovation</h3>
+                    <p>Continuously advancing our testing technology to provide better health insights.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Empowerment</h3>
+                    <p>Enabling you to take charge of your health with actionable information and support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2M+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Health Tests Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100M+</div>
+                    <div class="stat-label">Biomarkers Tested</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Customer Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <section class="team-section">
+        <div class="team-container">
+            <h2 class="team-title">Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-member-image">👨‍💼</div>
+                    <div class="team-member-info">
+                        <h3>James Smith</h3>
+                        <div class="position">Chief Executive Officer</div>
+                        <p>Visionary leader with 20+ years in healthcare innovation.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👩‍⚕️</div>
+                    <div class="team-member-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <div class="position">Chief Medical Officer</div>
+                        <p>Board-certified physician dedicated to patient care excellence.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👨‍💻</div>
+                    <div class="team-member-info">
+                        <h3>Michael Chen</h3>
+                        <div class="position">Chief Technology Officer</div>
+                        <p>Tech innovator with expertise in health tech solutions.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👩‍💼</div>
+                    <div class="team-member-info">
+                        <h3>Emily Rodriguez</h3>
+                        <div class="position">Head of Operations</div>
+                        <p>Operations specialist ensuring seamless customer experiences.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👨‍🔬</div>
+                    <div class="team-member-info">
+                        <h3>Dr. David Park</h3>
+                        <div class="position">Research Director</div>
+                        <p>Leading scientific research and quality assurance initiatives.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👩‍💻</div>
+                    <div class="team-member-info">
+                        <h3>Lisa Thompson</h3>
+                        <div class="position">Customer Success Manager</div>
+                        <p>Dedicated to making every customer experience exceptional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="timeline-section">
+        <div class="timeline-container">
+            <h2 class="timeline-title">Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2015</h3>
+                        <p>PureVitals was founded with a mission to make healthcare more accessible.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2016</h3>
+                        <p>Launched first at-home health testing kit with nationwide availability.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2018</h3>
+                        <p>Expanded to 50+ health tests and reached 500K+ customers.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2020</h3>
+                        <p>Introduced telehealth services and partnered with major health platforms.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2022</h3>
+                        <p>Surpassed 2 million customers and launched PureVitals 360.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2024</h3>
+                        <p>Continued innovation in personalized health insights and AI-driven recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="about-cta">
+        <div class="cta-content">
+            <h2>Ready to Take Control of Your Health?</h2>
+            <p>Join millions of people who have discovered the power of proactive health testing. Start your journey with PureVitals today.</p>
+            <a href="pages/contact.html" class="cta-button">Get Started Now</a>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="pages/tests.html">All Tests</a></li>
+                    <li><a href="pages/tests.html">PureVitals 360</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="pages/services.html">Telehealth</a></li>
+                    <li><a href="pages/services.html">Online Care</a></li>
+                    <li><a href="#">Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="pages/support.html">Help Center</a></li>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 PureVitals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PureVitals - At-Home Health Testing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        header {
+            background: white;
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #00a0a0;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00a0a0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00a0a0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: #00a0a0;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 160, 160, 0.2);
+        }
+
+        .nav-cta:hover {
+            background: #008080;
+            box-shadow: 0 6px 16px rgba(0, 160, 160, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #2c3e50;
+            margin: 5px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hero {
+            position: relative;
+            padding: 8rem 5%;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('istockphoto-1491275762-612x612.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 160, 160, 0.5);
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #f0f0f0;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background: white;
+            color: #00a0a0;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .features {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .features-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .features-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.5s;
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: ' ';
+            position: absolute;
+            top: 0;
+            left: 50px;
+            width: 50%;
+            height: 100%;
+            background: #00a0a0;
+            border-radius: 12px;
+            transform: skewX(15deg);
+            transition: 0.5s;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50px;
+            width: 50%;
+            height: 100%;
+            background: #00a0a0;
+            border-radius: 12px;
+            transform: skewX(15deg);
+            transition: 0.5s;
+            filter: blur(30px);
+        }
+
+        .feature-card:hover::before,
+        .feature-card:hover::after {
+            transform: skewX(0deg) scaleX(1.3);
+        }
+
+        .feature-card span {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .feature-card span::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 40px;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            opacity: 1;
+            transition: 0.1s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-card span::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            opacity: 1;
+            transition: 0.5s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-card .content {
+            position: relative;
+            width: 90%;
+            height: 280px;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            z-index: 1;
+            transition: 0.5s;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .feature-card .content .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .feature-card .content h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .feature-card .content p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .rotating-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #f0fafb 0%, #e6f7f7 100%);
+        }
+
+        .rotating-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .rotating-content h2 {
+            font-size: 2.5rem;
+            color: #1a3a3a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .rotating-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .rotating-content ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .rotating-content li {
+            color: #555;
+            padding: 0.8rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .rotating-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00a0a0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @keyframes autoRun3d {
+            from {
+                transform: perspective(1200px) rotateY(-360deg);
+            }
+            to {
+                transform: perspective(1200px) rotateY(0deg);
+            }
+        }
+        
+        @keyframes animateBrightness {
+            10% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(0.15);
+            }
+            90% {
+                filter: brightness(1);
+            }
+        }
+        
+        .carousel-wrapper {
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+        }
+
+        .carousel {
+            position: relative;
+            width: 500px;
+            height: 300px;
+            transform-style: preserve-3d;
+            animation: autoRun3d 25s linear infinite;
+            will-change: transform;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 140px;
+            height: 220px;
+            border: solid 2px #00a0a0;
+            border-radius: 8px;
+            top: 50%;
+            left: 50%;
+            transform-origin: center center;
+            animation: animateBrightness 25s linear infinite;
+            will-change: transform, filter;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 160, 160, 0.5);
+            z-index: 1;
+            border-radius: 6px;
+        }
+
+        .carousel-item:nth-child(1) {
+            transform: translate(-50%, -50%) rotateY(0deg) translateZ(280px);
+            animation-delay: -0s;
+            z-index: 10;
+        }
+
+        .carousel-item:nth-child(2) {
+            transform: translate(-50%, -50%) rotateY(60deg) translateZ(280px);
+            animation-delay: -4.17s;
+            z-index: 5;
+        }
+
+        .carousel-item:nth-child(3) {
+            transform: translate(-50%, -50%) rotateY(120deg) translateZ(280px);
+            animation-delay: -8.33s;
+            z-index: 4;
+        }
+
+        .carousel-item:nth-child(4) {
+            transform: translate(-50%, -50%) rotateY(180deg) translateZ(280px);
+            animation-delay: -12.5s;
+            z-index: 3;
+        }
+
+        .carousel-item:nth-child(5) {
+            transform: translate(-50%, -50%) rotateY(240deg) translateZ(280px);
+            animation-delay: -16.67s;
+            z-index: 4;
+        }
+
+        .carousel-item:nth-child(6) {
+            transform: translate(-50%, -50%) rotateY(300deg) translateZ(280px);
+            animation-delay: -20.83s;
+            z-index: 5;
+        }
+
+        .stats {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .stats-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .stats-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #1a3a3a;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #e6f7f7 0%, #d4eff0 100%);
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: #00a0a0;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #1a3a3a;
+            font-weight: 600;
+        }
+
+        .cta-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #f0fafb 0%, #e6f7f7 100%);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            color: #1a3a3a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #1a3a3a;
+            color: #e0e0e0;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: #00a0a0;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .footer-section a:hover {
+            color: #00a0a0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 2rem 5%;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 4rem 5%;
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .features-title,
+            .stats-title,
+            .cta-content h2,
+            .rotating-content h2 {
+                font-size: 2rem;
+            }
+
+            .rotating-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .carousel-wrapper {
+                height: 350px;
+            }
+
+            .carousel {
+                width: 300px;
+                height: 200px;
+            }
+
+            .carousel-item {
+                width: 120px;
+                height: 180px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">PureVitals</a>
+            <ul class="nav-links">
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="" class="nav-cta">Get Started</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Take Control of Your Health</h1>
+            <p>Order comprehensive health tests online and get results in days. No doctor's visit required.</p>
+            <a href="pages/contact.html" class="cta-button">Order Your Test</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="features-container">
+            <h2 class="features-title">Why Choose PureVitals?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span></span>
+                    <div class="content">
+                        <div class="feature-icon">🏠</div>
+                        <h3>At-Home Testing</h3>
+                        <p>Collect samples in the comfort of your own home. No waiting rooms, no hassle.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span></span>
+                    <div class="content">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Fast Results</h3>
+                        <p>Get detailed results within days with clear insights from licensed physicians.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span></span>
+                    <div class="content">
+                        <div class="feature-icon">💰</div>
+                        <h3>Affordable Pricing</h3>
+                        <p>High-quality testing at a fraction of traditional lab costs. No insurance needed.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span></span>
+                    <div class="content">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Secure & Private</h3>
+                        <p>HIPAA-compliant with 256-bit encryption protecting your health data.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span></span>
+                    <div class="content">
+                        <div class="feature-icon">📊</div>
+                        <h3>Detailed Reports</h3>
+                        <p>Easy-to-understand reports with actionable recommendations for your health.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span></span>
+                    <div class="content">
+                        <div class="feature-icon">👨‍⚕️</div>
+                        <h3>Expert Support</h3>
+                        <p>Licensed healthcare professionals available to answer your questions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="rotating-section">
+        <div class="rotating-container">
+            <div class="rotating-content">
+                <h2>Our Health Testing Process</h2>
+                <p>We've made health testing simple, convenient, and accessible to everyone. Our streamlined process puts you in control of your health journey.</p>
+                <ul>
+                    <li>Order tests online in minutes</li>
+                    <li>Collect samples at home with easy instructions</li>
+                    <li>Ship your sample with prepaid shipping</li>
+                    <li>Receive detailed results within days</li>
+                    <li>Get expert guidance from licensed physicians</li>
+                    <li>Share results with your doctor anytime</li>
+                </ul>
+                <a href="pages/services.html" class="cta-button">Learn More</a>
+            </div>
+            <div class="carousel-wrapper">
+                <div class="carousel">
+                    <div class="carousel-item"><img src="iimages/istockphoto-2136321769-612x612.jpg" alt="Health image 1"></div>
+                    <div class="carousel-item"><img src="iimages/pexels-karola-g-4506111.jpg" alt="Health image 2"></div>
+                    <div class="carousel-item"><img src="iimages/pexels-pixabay-356040.jpg" alt="Health image 3"></div>
+                    <div class="carousel-item"><img src="iimages/pexels-pixabay-40568.jpg" alt="Health image 4"></div>
+                    <div class="carousel-item"><img src="iimages/pexels-pixabay-40568.jpg" alt="Health image 5"></div>
+                    <div class="carousel-item"><img src="iimages/pexels-saul-siguenza-355267816-28099427.jpg" alt="Health image 6"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-container">
+            <h2 class="stats-title">Trusted by Millions</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2M+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Health Tests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100M+</div>
+                    <div class="stat-label">Biomarkers Tested</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Start Your Health Journey?</h2>
+            <p>Join millions of people taking control of their health with Everlywell's convenient, affordable testing.</p>
+            <a href="pages/contact.html" class="cta-button">Get Started Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="pages/tests.html">All Tests</a></li>
+                    <li><a href="pages/tests.html">Test Bundles</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="pages/services.html">Telehealth</a></li>
+                    <li><a href="pages/services.html">Online Care</a></li>
+                    <li><a href="#">Insurance Info</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="pages/support.html">Help Center</a></li>
+                    <li><a href="pages/contact.html">Contact Us</a></li>
+                    <li><a href="pages/support.html">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 PureVitals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
